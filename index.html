@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飯饌 오늘반찬 - 台北正宗韓式手作泡菜、小菜與溫熱即食便當</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="台北最正宗的韓式手作小菜！【飯饌 오늘반찬】提供每日新鮮手工製作的配餐白菜泡菜、爽脆醃蘿蔔、香濃小蔥泡菜、韭菜泡菜，以及加熱即食的美味韓式溫熱便當（蜜汁排骨、辣炒豬肉）。支援蝦皮下單、LINE Pay、銀行轉帳，台北地區外送。">
+  <meta name="keywords" content="飯饌, 오늘반찬, 台北韓式泡菜, 韓式小菜台北, 台北韓式便當, 辣白菜, 蘿蔔泡菜, 蔥泡菜, 台北韓式熟食, 韓式密飯, LINE Pay 韓式小菜, 蝦皮韓式泡菜">
+  <meta name="author" content="飯饌 오늘반찬">
+  
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="飯饌 오늘반찬 - 台北正宗韓式手作小菜與溫熱即食便當">
+  <meta property="og:description" content="正宗韓式手作小菜！泡菜系列、精緻家常菜、加熱即食餐盒，台北新鮮製作，支援蝦皮、LINE Pay與轉帳，點擊立即下單！">
+  <meta property="og:image" content="assets/banchan_hero.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">饌</div>
+        <div class="logo-text">
+          <span class="logo-main">飯饌 오늘반찬</span>
+          <span class="logo-sub">Korean Banchan</span>
+        </div>
+      </a>
+      
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero" class="active">首頁</a>
+        <a href="#philosophy">品牌故事</a>
+        <a href="#menu">招牌菜單</a>
+        <a href="#how-to-order">訂購指南</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="cart-toggle" id="cartToggleBtn" aria-label="打開購物車">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span>訂購單</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggleBtn" aria-label="切換選單">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="assets/banchan_hero.png" alt="韓式小菜宴席">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tag">Taipei Authentic Taste</div>
+        <h1>
+          台北正宗韓式手作小菜
+          <span>오늘반찬 讓餐桌天天充滿韓味</span>
+        </h1>
+        <p class="hero-desc">
+          由正宗韓式配方、嚴選新鮮食材每日手工製作。經典泡菜系列、家常常備菜，以及加熱即食的美味餐盒，為您送上溫馨的韓國家庭味道。
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> 瀏覽美味菜單</a>
+          <a href="https://shopee.tw" target="_blank" class="btn btn-secondary" style="background-color: #FE5722;"><i class="fa-solid fa-bag-shopping"></i> 蝦皮購物下單</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy / Features Section -->
+  <section class="features" id="philosophy">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">OUR PHILOSOPHY</span>
+        <h2 class="section-title">美味背後的用心堅持</h2>
+        <p class="section-desc">我們將對料理的熱情注入每一道小菜，為忙碌的台北生活帶來最溫暖、便利的韓式美味。</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-pepper-hot"></i>
+          </div>
+          <h3>100% 正宗韓式風味</h3>
+          <p class="text-center">使用韓國進口優質辣椒粉、魚露等調味原料，遵循傳統手藝醃製，還原道地首爾餐桌上的精緻美味。</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <h3>每日新鮮手工現作</h3>
+          <p class="text-center">絕無防腐劑！在台北當地嚴選新鮮蔬菜，每日限量手工拌製，確保交到您手中的每一口都爽口鮮甜。</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-bowl-food"></i>
+          </div>
+          <h3>溫熱即食・生活便當</h3>
+          <p class="text-center">為忙碌的上班族、學生設計的加熱即食密餐，微波或電鍋復熱即可開動，營養均衡又美味。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Catalog Section -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">SIGNATURE MENU</span>
+        <h2 class="section-title">招牌人氣菜單</h2>
+        <p class="section-desc">點擊分類查看泡菜、常備配菜和即食餐盒。您可以點擊蝦皮圖標直接前往蝦皮購買，或者加入本地訂購單，透過 LINE 直接下單付款！</p>
+      </div>
+      
+      <!-- Filters -->
+      <div class="menu-filters">
+        <button class="filter-btn active" data-filter="all">全部美味</button>
+        <button class="filter-btn" data-filter="kimchi">泡菜系列 (김치)</button>
+        <button class="filter-btn" data-filter="banchan">家常伴菜 (반찬)</button>
+        <button class="filter-btn" data-filter="mealprep">即食餐盒 (밀프랩)</button>
+      </div>
+      
+      <!-- Grid (Loaded by JS) -->
+      <div class="menu-grid" id="menuGrid">
+        <!-- Dynamic Content -->
+        <div class="text-center" style="grid-column: 1/-1; padding: 40px; color: var(--text-muted);">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 10px;"></i>
+          <p>菜單加載中...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ordering Info & Payment Guide -->
+  <section class="how-to-order" id="how-to-order">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">ORDERING GUIDE</span>
+        <h2 class="section-title">多元便捷的訂購方式</h2>
+        <p class="section-desc">我們支援兩種訂購渠道，滿足您的不同購物與付款習慣。</p>
+      </div>
+      
+      <div class="steps-container">
+        <!-- Step Box 1: Shopee -->
+        <div class="step-box">
+          <div class="step-num">01</div>
+          <h3><i class="fa-solid fa-bag-shopping step-icon-sp"></i> 蝦皮購物下單</h3>
+          <ul>
+            <li>全台配送，支援超商取貨付款。</li>
+            <li>享有蝦皮平台第三方支付保障，安全放心。</li>
+            <li>經常有平台免運活動，非常划算！</li>
+            <li>點擊各品項旁的橘色蝦皮按鈕即可跳轉對應頁面。</li>
+          </ul>
+          <div class="step-btn-wrapper">
+            <a href="https://shopee.tw" target="_blank" class="btn btn-primary" style="background-color: #FE5722; width: 100%;">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> 前往 飯饌 오늘반찬 蝦皮賣場
+            </a>
+          </div>
+        </div>
+        
+        <!-- Step Box 2: LINE / Bank Transfer -->
+        <div class="step-box">
+          <div class="step-num">02</div>
+          <h3><i class="fa-brands fa-line step-icon-ln"></i> LINE 直接私訊訂購</h3>
+          <ul>
+            <li>點選網頁右上方【訂購單】選購您要的商品。</li>
+            <li>填寫收件資訊，系統將自動計算金額。</li>
+            <li>點選送出後將「一鍵複製」訂單詳情，並自動開啟 LINE 對話。</li>
+            <li>將訂購單傳給我們，即可使用 **銀行轉帳** 或 **LINE Pay** 付款！</li>
+            <li>台北地區滿額可提供外送，亦可預約自取。</li>
+          </ul>
+          <div class="step-btn-wrapper">
+            <a href="https://line.me" target="_blank" class="btn btn-secondary" style="background-color: #06C755; width: 100%;">
+              <i class="fa-brands fa-line"></i> LINE 聯絡客服訂購
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">FAQ</span>
+        <h2 class="section-title">常見問題解答</h2>
+        <p class="section-desc">為您解答關於泡菜保存、配送以及付款的相關疑惑。</p>
+      </div>
+      
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Q1. 泡菜的保存期限是多久？該如何保存？</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            <div class="faq-inner">
+              泡菜收到後請<strong>務必放入冰箱冷藏（4℃以下）</strong>保存。
+              手工泡菜沒有添加防腐劑，會持續發酵變酸，這是正常現象！
+              <ul>
+                <li>最佳賞味期：冷藏未開封 1 個月。</li>
+                <li>食用技巧：每次夾取泡菜時，請使用<strong>乾淨且乾燥的餐具</strong>，避免水分與油脂進入，可延長保存期限。</li>
+                <li>變酸的泡菜非常適合用來做泡菜鍋、泡菜炒飯或泡菜煎餅喔！</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Q2. 即食餐盒（밀프랩）要如何加熱？</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            <div class="faq-inner">
+              我們的即食便當採用食品級耐熱餐盒，加熱方式如下：
+              <ul>
+                <li><strong>微波爐</strong>：打開盒蓋，中高火加熱約 3-4 分鐘即可。</li>
+                <li><strong>電鍋</strong>：將便當移至電鍋專用碗盤中，外鍋加入半杯水，蒸熱即可食用。</li>
+                <li>冷藏保存建議於 3 天內食用完畢，冷凍可保存 2 週。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Q3. 配送方式有哪些？運費怎麼計算？</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            <div class="faq-inner">
+              我們提供以下三種取貨/配送方式：
+              <ul>
+                <li><strong>自取</strong>：可約在台北指定地點自取，免運費。</li>
+                <li><strong>大台北地區機車外送</strong>：台北市及新北部分地區，運費約 NT$100 - NT$150（滿 NT$1,000 免運費）。</li>
+                <li><strong>黑貓低溫冷鏈宅配</strong>：全台黑貓冷藏配送，運費為 NT$180（滿 NT$1,500 免運費）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Q4. 透過 LINE 訂購如何進行付款？</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            <div class="faq-inner">
+              在 LINE 與我們確認訂單後，可選擇：
+              <ul>
+                <li><strong>銀行轉帳/匯款</strong>：我們將在 LINE 對話中提供銀行帳戶，轉帳完成後請提供帳號後五碼核對。</li>
+                <li><strong>LINE Pay</strong>：我們將在 LINE 對話中發送我們的 LINE Pay 商家付款條碼連結，掃描即可輕鬆完成付款。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>飯饌 오늘반찬</h2>
+          <p>
+            台北正宗手作韓式小菜，帶給您每日新鮮、最溫暖的韓國家庭風味。
+          </p>
+          <div class="footer-socials">
+            <a href="https://line.me" target="_blank" class="social-link" aria-label="LINE"><i class="fa-brands fa-line" style="color: #06C755;"></i></a>
+            <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://shopee.tw" target="_blank" class="social-link" aria-label="Shopee"><i class="fa-solid fa-bag-shopping" style="color: #FE5722;"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="footer-title">快速連結</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">首頁</a></li>
+            <li><a href="#philosophy">品牌故事</a></li>
+            <li><a href="#menu">招牌菜單</a></li>
+            <li><a href="#how-to-order">訂購指南</a></li>
+            <li><a href="admin.html"><i class="fa-solid fa-lock"></i> 菜單管理後台</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="footer-title">聯絡資訊</h3>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>台灣台北市大安區（近自取點）</span>
+            </li>
+            <li>
+              <i class="fa-brands fa-line"></i>
+              <span>LINE ID: @banchan_today</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>每日營業時間: 11:00 - 20:00</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 飯饌 오늘반찬. All Rights Reserved.</p>
+        <p>台北正宗手作韓式小菜工作室</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer (LINE Order Sheet Builder) -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="order-drawer" id="orderDrawer">
+    <div class="drawer-header">
+      <h2><i class="fa-solid fa-basket-shopping"></i> 我的訂購單</h2>
+      <button class="close-drawer" id="closeDrawerBtn" aria-label="關閉購物車">&times;</button>
+    </div>
+    
+    <div class="drawer-content">
+      <!-- Item list -->
+      <div class="cart-items-list" id="cartItemsList">
+        <!-- Load items by JS -->
+      </div>
+      
+      <!-- Form inputs -->
+      <div class="order-form-section" id="orderFormSection">
+        <h3><i class="fa-solid fa-circle-info"></i> 填寫收件資料</h3>
+        <form id="lineOrderForm">
+          <div class="form-group">
+            <label for="orderName">姓名 *</label>
+            <input type="text" id="orderName" required placeholder="請輸入收件人姓名">
+          </div>
+          
+          <div class="form-group">
+            <label for="orderPhone">聯絡電話 *</label>
+            <input type="tel" id="orderPhone" required placeholder="例如: 0912345678">
+          </div>
+          
+          <div class="form-group">
+            <label for="deliveryType">取貨/配送方式 *</label>
+            <select id="deliveryType" required>
+              <option value="pickup">工作室自取 (免運費)</option>
+              <option value="taipei_moto">台北市區機車快遞 (NT$ 100)</option>
+              <option value="cold_chain">黑貓低溫冷鏈宅配 (NT$ 180)</option>
+            </select>
+          </div>
+          
+          <div class="form-group" id="addressGroup" style="display: none;">
+            <label for="orderAddress">配送地址 *</label>
+            <textarea id="orderAddress" rows="2" placeholder="請輸入完整收件地址"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="paymentMethod">付款方式 *</label>
+            <select id="paymentMethod" required>
+              <option value="line_pay">LINE Pay 付款</option>
+              <option value="bank_transfer">銀行匯款/轉帳</option>
+            </select>
+            
+            <div class="payment-instructions" id="bankInstructions" style="display: none;">
+              <strong>匯款帳戶資訊：</strong><br>
+              銀行代碼：012 富邦銀行<br>
+              匯款帳號：123-456-789012<br>
+              戶名：飯饌今日小菜工作室<br>
+              <em>*轉帳完成後請於 LINE 告知您的帳號後五碼以利核對。</em>
+            </div>
+            
+            <div class="payment-instructions" id="linePayInstructions">
+              <strong>LINE Pay 付款說明：</strong><br>
+              客服核對訂單後，將會發送專屬 <strong>LINE Pay 商家付款連結/條碼</strong> 至您的 LINE 對話中，掃描即可付款。
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="orderNote">備註 (如：不吃香菜、自取時間等)</label>
+            <textarea id="orderNote" rows="2" placeholder="有任何特殊需求請在此註明"></textarea>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <div class="drawer-footer">
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>小計</span>
+          <span id="summarySubtotal">NT$ 0</span>
+        </div>
+        <div class="summary-row">
+          <span>配送運費</span>
+          <span id="summaryShipping">NT$ 0</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>應付總額</span>
+          <span id="summaryTotal">NT$ 0</span>
+        </div>
+      </div>
+      <button type="submit" form="lineOrderForm" class="btn btn-secondary btn-submit-order" id="btnSubmitOrder">
+        <i class="fa-brands fa-line"></i> 一鍵複製並開啟 LINE 訂購
+      </button>
+    </div>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

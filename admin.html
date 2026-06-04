@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飯饌 오늘반찬 - 菜單管理後台</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+  <!-- Authentication Panel (Shield) -->
+  <div id="authPanel" class="auth-panel">
+    <div class="auth-logo">
+      <a href="#" class="logo">
+        <div class="logo-icon">饌</div>
+        <div class="logo-text">
+          <span class="logo-main" style="color: var(--text-dark);">今日飯饌</span>
+          <span class="logo-sub">Admin Access</span>
+        </div>
+      </a>
+    </div>
+    <h2>後台權限驗證</h2>
+    <p>請輸入管理員密碼以進入菜單管理系統。</p>
+    <form id="authForm">
+      <div class="form-group">
+        <label for="adminPassword">管理員密碼</label>
+        <input type="password" id="adminPassword" required placeholder="請輸入密碼" autocomplete="current-password">
+        <div id="authStatusMsg" class="auth-status-msg"></div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-lock-open"></i> 登入系統</button>
+      <a href="index.html" class="btn btn-outline" style="width: 100%; margin-top: 12px; font-size: 0.85rem;"><i class="fa-solid fa-arrow-left"></i> 回到前台首頁</a>
+    </form>
+  </div>
+
+  <!-- Admin Main Dashboard Wrapper (Hidden until authorized) -->
+  <div id="adminWrapper" style="display: none;">
+    <!-- Admin Header -->
+    <header class="admin-header">
+      <div class="container nav-container">
+        <a href="#" class="logo">
+          <div class="logo-icon" style="background-color: var(--accent); color: var(--text-dark);">饌</div>
+          <div class="logo-text">
+            <span class="logo-main" style="color: white;">飯饌 오늘반찬</span>
+            <span class="logo-sub" style="color: var(--accent);">後台管理系統</span>
+          </div>
+        </a>
+        
+        <nav class="nav-links">
+          <a href="index.html"><i class="fa-solid fa-house"></i> 前台首頁</a>
+          <a href="#" class="active"><i class="fa-solid fa-gauge"></i> 儀表板</a>
+          <a href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> 登出</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+        <!-- Stats Summary Section -->
+        <section class="dashboard-summary">
+          <div class="stat-card">
+            <div class="stat-info">
+              <h4>菜單品項總數</h4>
+              <div class="stat-value" id="statTotalItems">0</div>
+            </div>
+            <div class="stat-icon"><i class="fa-solid fa-utensils"></i></div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-info">
+              <h4>泡菜系列 (김치)</h4>
+              <div class="stat-value" id="statKimchi">0</div>
+            </div>
+            <div class="stat-icon"><i class="fa-solid fa-pepper-hot"></i></div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-info">
+              <h4>家常伴菜 (반찬)</h4>
+              <div class="stat-value" id="statBanchan">0</div>
+            </div>
+            <div class="stat-icon green"><i class="fa-solid fa-leaf"></i></div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-info">
+              <h4>即食餐盒 (밀프랩)</h4>
+              <div class="stat-value" id="statMealprep">0</div>
+            </div>
+            <div class="stat-icon" style="background-color: rgba(229,169,60,0.08); color: var(--accent);"><i class="fa-solid fa-box"></i></div>
+          </div>
+        </section>
+
+        <!-- Main Workspace: Split columns for DB settings and Items list -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px; align-items: start;">
+          
+          <!-- Column 1: Items Management Table -->
+          <div class="admin-section-card">
+            <div class="admin-section-header">
+              <h3><i class="fa-solid fa-list"></i> 菜單品項管理</h3>
+              <div style="display: flex; gap: 12px;">
+                <button class="btn btn-outline" id="btnExportJson" title="導出最新的 menu.json 設定檔"><i class="fa-solid fa-download"></i> 導出 JSON</button>
+                <button class="btn btn-primary" id="btnAddItem"><i class="fa-solid fa-plus"></i> 新增品項</button>
+              </div>
+            </div>
+            
+            <div class="items-table-wrapper">
+              <table class="items-table">
+                <thead>
+                  <tr>
+                    <th>圖片</th>
+                    <th>品項名稱 (中/韓)</th>
+                    <th>分類</th>
+                    <th>單價 / 規格</th>
+                    <th>辣度</th>
+                    <th>連結</th>
+                    <th style="width: 100px;">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="itemsTableBody">
+                  <!-- Dynamic content loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Column 2: Connection / Sync Config -->
+          <div style="display: flex; flex-direction: column; gap: 32px;">
+            <!-- Database Connection Card -->
+            <div class="admin-section-card config-card">
+              <h3 style="margin-bottom: 12px;"><i class="fa-solid fa-database"></i> 雲端資料庫設定</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+                填寫 Supabase API 金鑰即可將菜單資料儲存至雲端，實現顧客端的即時同步更新。
+              </p>
+              
+              <form id="dbConfigForm">
+                <div class="form-group">
+                  <label for="supabaseUrl">Supabase URL</label>
+                  <input type="url" id="supabaseUrl" placeholder="https://xxxx.supabase.co">
+                </div>
+                <div class="form-group">
+                  <label for="supabaseKey">Supabase Anon Key</label>
+                  <input type="password" id="supabaseKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px;">
+                  <button type="submit" class="btn btn-secondary" style="width: 100%;"><i class="fa-solid fa-floppy-disk"></i> 儲存資料庫設定</button>
+                  <button type="button" class="btn btn-outline" id="btnSyncToSupabase" style="width: 100%; font-size: 0.85rem;" disabled><i class="fa-solid fa-cloud-arrow-up"></i> 同步本地菜單至雲端</button>
+                  <button type="button" class="btn btn-outline" id="btnClearConfig" style="width: 100%; font-size: 0.85rem; border-color: rgba(158,28,28,0.3); color: var(--primary);"><i class="fa-solid fa-trash"></i> 清除資料庫設定</button>
+                </div>
+              </form>
+            </div>
+            
+            <!-- Quick Help Guide -->
+            <div class="admin-section-card" style="background-color: var(--bg-secondary);">
+              <h3 style="margin-bottom: 12px; font-size: 1.1rem;"><i class="fa-solid fa-circle-question"></i> 後台操作說明</h3>
+              <ul style="padding-left: 20px; font-size: 0.85rem; color: var(--text-muted); display:flex; flex-direction:column; gap:10px;">
+                <li><strong>本地修改</strong>：即使不連接 Supabase，修改也會儲存在您的瀏覽器快取中，供您預覽。</li>
+                <li><strong>發布更新</strong>：如果不使用雲端庫，請點擊「導出 JSON」下載最新的 `menu.json`，並替換網頁目錄中的 `menu.json` 檔案。</li>
+                <li><strong>雲端同步</strong>：若啟用了 Supabase 設定，新增、刪除、修改會直接存入雲端，前台網頁會立即顯示最新菜單。</li>
+              </ul>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Item Modal -->
+  <div class="modal-overlay" id="itemModalOverlay">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">新增菜單品項</h3>
+        <button class="close-drawer" id="btnCloseModal" style="font-size: 1.8rem;">&times;</button>
+      </div>
+      <form id="itemForm">
+        <div class="modal-body">
+          <input type="hidden" id="itemId">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemNameZh">中文品名 *</label>
+              <input type="text" id="itemNameZh" required placeholder="例如: 招牌手工泡菜">
+            </div>
+            <div class="form-group">
+              <label for="itemNameKo">韓文品名 (選填)</label>
+              <input type="text" id="itemNameKo" placeholder="例如: 배추김치">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemCategory">分類 *</label>
+              <select id="itemCategory" required>
+                <option value="kimchi">泡菜系列 (kimchi)</option>
+                <option value="banchan">家常伴菜 (banchan)</option>
+                <option value="mealprep">即食餐盒 (mealprep)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="itemSpicy">辣度等級 *</label>
+              <select id="itemSpicy" required>
+                <option value="0">0 - 不辣</option>
+                <option value="1">1 - 微辣 (🌶)</option>
+                <option value="2">2 - 中辣 (🌶🌶)</option>
+                <option value="3">3 - 大辣 (🌶🌶🌶)</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemPrice">價格 (NT$) *</label>
+              <input type="number" id="itemPrice" required min="0" placeholder="例如: 250">
+            </div>
+            <div class="form-group">
+              <label for="itemUnit">規格單位 *</label>
+              <input type="text" id="itemUnit" required placeholder="例如: 500g, 1人份">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="itemImageUrl">圖片網址 / 本地路徑 *</label>
+            <input type="text" id="itemImageUrl" required placeholder="例如: assets/cabbage_kimchi.png">
+            <div id="imagePreviewContainer" style="margin-top: 10px; display: none;">
+              <span style="font-size: 0.75rem; color: var(--text-muted); display:block; margin-bottom:4px;">圖片預覽：</span>
+              <img id="imagePreview" src="" alt="預覽" style="max-height: 120px; border-radius: var(--radius-sm); border:1px solid var(--border-color);">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="itemShopeeUrl">蝦皮賣場商品連結 (選填)</label>
+            <input type="url" id="itemShopeeUrl" placeholder="https://shopee.tw/product/...">
+          </div>
+          
+          <div class="form-group">
+            <label for="itemDescZh">中文描述</label>
+            <textarea id="itemDescZh" rows="3" placeholder="請輸入中文特色介紹"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="itemDescKo">韓文描述</label>
+            <textarea id="itemDescKo" rows="2" placeholder="請輸入韓文特色介紹"></textarea>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelModal">取消</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> 儲存品項</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="admin.js"></script>
+</body>
+</html>

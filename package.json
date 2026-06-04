@@ -1,0 +1,11 @@
+{
+  "name": "banchan-landing",
+  "version": "1.0.0",
+  "description": "飯饌 오늘반찬 Landing Page & Admin Panel",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve .",
+    "start": "npx -y serve ."
+  },
+  "dependencies": {}
+}
